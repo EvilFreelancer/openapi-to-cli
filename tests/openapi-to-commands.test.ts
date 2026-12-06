@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { Profile } from "../src/profile-store";
 import { OpenapiToCommands, CliCommand, OpenapiSpecLike } from "../src/openapi-to-commands";
 

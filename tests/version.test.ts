@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
 describe("VERSION", () => {
   const originalEnv = process.env.OCLI_VERSION;
 
@@ -7,24 +8,24 @@ describe("VERSION", () => {
     } else {
       process.env.OCLI_VERSION = originalEnv;
     }
-    jest.resetModules();
+    vi.resetModules();
   });
 
-  it("falls back to v<package.json version> when OCLI_VERSION is not set", () => {
+  it("falls back to v<package.json version> when OCLI_VERSION is not set", async () => {
     delete process.env.OCLI_VERSION;
-    jest.resetModules();
+    vi.resetModules();
 
-    const { VERSION } = require("../src/version") as { VERSION: string };
+    const { VERSION } = await import("../src/version");
     const pkg = require("../package.json") as { version: string };
 
     expect(VERSION).toBe(`v${pkg.version}`);
   });
 
-  it("uses OCLI_VERSION env var when set", () => {
+  it("uses OCLI_VERSION env var when set", async () => {
     process.env.OCLI_VERSION = "v9.9.9-test";
-    jest.resetModules();
+    vi.resetModules();
 
-    const { VERSION } = require("../src/version") as { VERSION: string };
+    const { VERSION } = await import("../src/version");
 
     expect(VERSION).toBe("v9.9.9-test");
   });

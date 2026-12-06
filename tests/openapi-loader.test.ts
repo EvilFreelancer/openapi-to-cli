@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it, vi, type MockedFunction } from "vitest";
 import { Profile } from "../src/profile-store";
 import { OpenapiLoader, SpecFetchError, SpecHttpClient } from "../src/openapi-loader";
 
@@ -69,14 +70,14 @@ class MemoryFs {
   }
 }
 
-type SpecHttpGet = jest.MockedFunction<SpecHttpClient["get"]>;
+type SpecHttpGet = MockedFunction<SpecHttpClient["get"]>;
 
 interface FakeSpecHttpClient extends SpecHttpClient {
   get: SpecHttpGet;
 }
 
 function createHttpClient(): FakeSpecHttpClient {
-  return { get: jest.fn() as SpecHttpGet };
+  return { get: vi.fn() as SpecHttpGet };
 }
 
 function serveDocuments(documents: Record<string, string | object>): SpecHttpClient["get"] {

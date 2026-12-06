@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { ConfigLocator, ConfigLocatorOptions, ConfigPaths } from "../src/config";
 
 interface TestFs {

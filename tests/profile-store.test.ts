@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { ConfigLocator } from "../src/config";
 import { ProfileStore, Profile } from "../src/profile-store";
 

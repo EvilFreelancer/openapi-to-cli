@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import yaml from "js-yaml";
+import { beforeAll, describe, expect, it } from "vitest";
 import { OpenapiToCommands, CliCommand } from "../src/openapi-to-commands";
 import { CommandSearch } from "../src/command-search";
 import { Profile } from "../src/profile-store";

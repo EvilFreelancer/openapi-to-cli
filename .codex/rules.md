@@ -32,7 +32,7 @@ echo '{"hook_event_name":"PreToolUse","session_id":"probe","tool_input":{"comman
 | [workflow.mdc](../.cursor/rules/workflow.mdc) | TDD flow for features and bugs, README update triggers, Rules Sync | always |
 | [code-style.mdc](../.cursor/rules/code-style.mdc) | TypeScript style, naming, error handling, constructor-injected I/O | always, `**/*.ts` |
 | [architecture.mdc](../.cursor/rules/architecture.mdc) | Layers, modules, allowed dependencies, spec parser guidance | always, `src/**/*.ts` |
-| [testing.mdc](../.cursor/rules/testing.mdc) | Jest layout, isolation (no module mocks), fixtures | always, `tests/**/*.ts` |
+| [testing.mdc](../.cursor/rules/testing.mdc) | Vitest layout, isolation (no module mocks), fixtures | always, `tests/**/*.ts` |
 | [implementation-order.mdc](../.cursor/rules/implementation-order.mdc) | Layer-by-layer order for new modules | `src/**/*.ts` |
 
 Keep the always-on set small and let the rest attach by glob. Codex caps model-visible hook
