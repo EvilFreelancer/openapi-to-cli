@@ -3,7 +3,7 @@ paths:
   - "tests/**/*.ts"
 ---
 
-# Test conventions (Jest)
+# Test conventions (Vitest)
 
 Applies when editing or adding files under `tests/`.
 
@@ -29,9 +29,9 @@ Applies when editing or adding files under `tests/`.
 ## Running
 
 ```bash
-npm test                                # full Jest suite
-npx jest tests/<file>.test.ts           # one file
-npx jest tests/<file>.test.ts -t "X"    # one test by name
+npm test                                # full Vitest suite
+npx vitest run tests/<file>.test.ts          # one file
+npx vitest run tests/<file>.test.ts -t "X"    # one test by name
 ```
 
 ## What to assert

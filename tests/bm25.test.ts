@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { BM25Engine } from "../src/bm25";
 
 interface Doc {

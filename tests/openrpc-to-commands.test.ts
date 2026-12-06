@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { describe, expect, it } from "vitest";
 
 import { OpenapiToCommands, OpenapiSpecLike } from "../src/openapi-to-commands";
 import { Profile } from "../src/profile-store";

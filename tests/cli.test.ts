@@ -1,3 +1,4 @@
+import { describe, expect, it, vi } from "vitest";
 import { ConfigLocator } from "../src/config";
 import { ProfileStore } from "../src/profile-store";
 import { OpenapiLoader } from "../src/openapi-loader";
@@ -88,7 +89,7 @@ describe("cli", () => {
   it("--version prints baked version", async () => {
     const { profileStore, openapiLoader } = createCliDeps(cwd, homeDir, {});
 
-    const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
     await run(["--version"], {
       cwd,
@@ -167,7 +168,7 @@ describe("cli", () => {
   it("profiles add sends profile auth headers when fetching a protected HTTP spec", async () => {
     const spec = { openapi: "3.0.0", paths: {} };
     const specHttpClient = {
-      get: jest.fn(async (_url: string, options?: { headers?: Record<string, string> }) => {
+      get: vi.fn(async (_url: string, options?: { headers?: Record<string, string> }) => {
         if (options?.headers?.Authorization !== "Bearer secret123" || options?.headers?.["x-api-key"] !== "key123") {
           throw Object.assign(new Error("Request failed with status code 401"), { response: { status: 401 } });
         }
@@ -212,7 +213,7 @@ describe("cli", () => {
 
   it("profiles add reports a 401 from the spec URL and points at the auth flags", async () => {
     const specHttpClient = {
-      get: jest.fn(async () => {
+      get: vi.fn(async () => {
         throw Object.assign(new Error("Request failed with status code 401"), { response: { status: 401 } });
       }),
     };

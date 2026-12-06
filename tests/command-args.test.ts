@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { acceptsFreeFormBody, findUnknownFlags, formatUnknownFlagsError } from "../src/command-args";
 import { CliCommand } from "../src/openapi-to-commands";
 

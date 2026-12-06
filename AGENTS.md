@@ -8,8 +8,8 @@ This file is the canonical top-level brief for every coding agent (Codex, Claude
 
 ```bash
 npm ci                                   # install
-npm test                                 # full Jest suite
-npx jest tests/<module>.test.ts -t "<title>"   # one test
+npm test                                 # full Vitest suite
+npx vitest run tests/<module>.test.ts -t "<title>"   # one test
 npm run build                            # tsc, must be clean
 bash tests/fixtures/download.sh          # large real-spec fixtures (GitHub, Box); their suites skip when absent
 ```
@@ -24,7 +24,7 @@ bash tests/fixtures/download.sh          # large real-spec fixtures (GitHub, Box
 
 ## Conventions that are easy to miss
 
-- Inject I/O through constructor options (`fs`, `httpClient`, `stdout`); tests pass fakes. Never `jest.mock` the real `fs` or `axios` modules.
+- Inject I/O through constructor options (`fs`, `httpClient`, `stdout`); tests pass fakes. Do not mock the real `fs` or `axios` modules.
 - `strict: true`; explicit types on exported APIs; `unknown` over `any` at module boundaries.
 - English identifiers, comments, and docs. Straight double quotes in code, plain hyphens rather than em-dashes in prose. Comments only where the why is non-obvious.
 - Errors are `Error` subclasses with informative messages; only `cli.ts` translates them for the user.

@@ -72,7 +72,7 @@ Lower layers must not import from higher layers. New behavior should live in the
 ## Repository layout
 
 - `src/` - production code (see components above).
-- `tests/` - Jest test files (`*.test.ts`), fixtures under `tests/fixtures/`, recorded results under `tests/results/`.
+- `tests/` - Vitest test files (`*.test.ts`), fixtures under `tests/fixtures/`, recorded results under `tests/results/`.
 - `examples/skill-ocli-api.md` - example Claude Code skill describing the agent workflow.
 - `skills/ocli-api/SKILL.md` - portable OpenClaw skill.
 - `benchmarks/benchmark.ts` - token-overhead comparison (MCP variants vs CLI).

@@ -2,7 +2,7 @@
 
 This file has no `paths:` frontmatter, so it loads at session start (same priority as `CLAUDE.md`).
 
-`openapi-to-cli` (`ocli`) is a TypeScript CLI that turns OpenAPI/Swagger specs into runtime commands. The user-facing surface is the `ocli` binary, `.ocli/` config dir, and `profiles.ini`. Tests live next to source in `tests/` and run with Jest. Behavior is specified by tests; the README documents the public CLI contract.
+`openapi-to-cli` (`ocli`) is a TypeScript CLI that turns OpenAPI/Swagger specs into runtime commands. The user-facing surface is the `ocli` binary, `.ocli/` config dir, and `profiles.ini`. Tests live next to source in `tests/` and run with Vitest. Behavior is specified by tests; the README documents the public CLI contract.
 
 ## New features (TDD)
 
@@ -10,7 +10,7 @@ When the user asks for a new feature (words like "feature", "add", "implement", 
 
 1. **Plan**: outline the steps for the change (modules to touch, tests to add). Use a task list if it spans more than 2-3 steps.
 2. **Failing test first**: add or extend a test in `tests/<module>.test.ts`. The test must describe the new behavior in `describe`/`it` and **fail** for the right reason.
-3. **Confirm red**: run only that test: `npx jest tests/<module>.test.ts -t "<title>"`. Confirm it fails as expected.
+3. **Confirm red**: run only that test: `npx vitest run tests/<module>.test.ts -t "<title>"`. Confirm it fails as expected.
 4. **Implement**: write the minimum code in `src/` that makes the test pass. Follow [architecture.md](architecture.md) and [code-style.md](code-style.md). When adding new classes, follow [implementation-order.md](implementation-order.md) - lower layer first.
 5. **Confirm green**: re-run the same test; it must pass.
 6. **Full suite**: `npm test`. All tests must be green. Fix regressions before moving on.
